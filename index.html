@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="期末英语题库：时文选读、选择匹配、凤凰职高，支持 U1-U3、错题复习和随机选项。">
+  <title>期末复习 · 英语题库</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body data-theme="dark">
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <div class="app-shell">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="期末复习首页">
+        <span class="brand-mark" aria-hidden="true">E</span>
+        <span><strong>EN / TK</strong><small>期末英语题库</small></span>
+      </a>
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="切换浅色模式" title="切换明暗模式"><span aria-hidden="true">☼</span><span class="button-label">浅色模式</span></button>
+    </header>
+
+    <main>
+      <section id="setup-view" class="setup-view">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> FINAL REVIEW / 期末复习</p>
+            <h1>把重点练熟，<br><span>从这一题开始。</span></h1>
+            <p class="hero-description">三个单元，三个板块。按单元练习，或混合抽题；每次开始都会重新打乱题目和选项。</p>
+            <div class="hero-tags" aria-label="功能"><span>U1–U3</span><span>随机选项</span><span>错题再练</span><span>本机保存</span></div>
+          </div>
+          <div class="hero-panel" aria-label="复习概览">
+            <div class="panel-top"><span>YOUR PROGRESS</span><span class="status-dot">本机记录</span></div>
+            <div class="panel-number"><strong id="total-questions">75</strong><span>道可练习题目</span></div>
+            <div class="panel-rule"></div>
+            <div class="mini-stats">
+              <div><strong id="attempt-count">0</strong><span>累计作答</span></div>
+              <div><strong id="accuracy-rate">—</strong><span>累计正确率</span></div>
+              <div><strong id="wrong-count">0</strong><span>待复习错题</span></div>
+            </div>
+          </div>
+        </div>
+
+        <section class="config-card" aria-labelledby="setup-heading">
+          <div class="section-heading"><div><p class="eyebrow">MAKE A SESSION</p><h2 id="setup-heading">开始一轮练习</h2></div><span class="step-pill">01 / 设置</span></div>
+          <div class="config-grid">
+            <fieldset class="control-group"><legend><span class="control-number">01</span>选择单元</legend><div id="unit-options" class="segment-control" role="group" aria-label="选择单元"></div></fieldset>
+            <fieldset class="control-group"><legend><span class="control-number">02</span>选择板块</legend><div id="section-options" class="section-options" role="group" aria-label="选择板块"></div></fieldset>
+          </div>
+          <div class="session-footer">
+            <div class="session-extras">
+              <label class="select-wrap">练习数量<select id="question-limit"><option value="all">全部题目</option><option value="10">10 题</option><option value="20">20 题</option></select></label>
+              <label class="check-wrap"><input id="wrong-only" type="checkbox"><span>只练错题</span></label>
+            </div>
+            <div class="start-group"><p id="selection-summary" class="selection-summary" aria-live="polite"></p><button id="start-button" class="primary-button" type="button">开始练习 <span aria-hidden="true">↗</span></button></div>
+          </div>
+        </section>
+        <footer class="site-footer"><span>专注练习 · 随时再来</span><button id="reset-progress" type="button" class="text-button">清除本机练习记录</button></footer>
+      </section>
+
+      <section id="quiz-view" class="quiz-view" hidden aria-labelledby="quiz-title">
+        <div class="quiz-topbar"><button id="exit-button" class="back-button" type="button"><span aria-hidden="true">←</span> 返回设置</button><span id="quiz-context" class="quiz-context"></span></div>
+        <div class="progress-row"><span id="progress-label"></span><span id="score-label"></span></div>
+        <div class="progress-track" aria-hidden="true"><div id="progress-fill"></div></div>
+        <article id="question-card" class="question-card">
+          <div class="question-meta"><span id="question-section" class="question-chip"></span><span id="question-unit" class="question-unit"></span></div>
+          <p id="question-instruction" class="question-instruction"></p>
+          <h2 id="quiz-title" class="question-prompt"></h2>
+          <div id="answers" class="answers" role="group" aria-label="选项"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+          <div class="question-bottom"><span id="keyboard-hint" class="keyboard-hint"></span><button id="next-button" class="primary-button" type="button" hidden>下一题 <span aria-hidden="true">→</span></button></div>
+        </article>
+      </section>
+
+      <section id="result-view" class="result-view" hidden aria-labelledby="result-title">
+        <div class="result-card"><span class="result-icon" aria-hidden="true">✦</span><p class="eyebrow">SESSION COMPLETE</p><h2 id="result-title">这一轮完成了</h2><p id="result-summary" class="result-summary"></p><div id="result-stats" class="result-stats"></div><div class="result-actions"><button id="retry-wrong-button" class="secondary-button" type="button">重练本轮错题</button><button id="home-button" class="primary-button" type="button">返回设置 <span aria-hidden="true">→</span></button></div></div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
